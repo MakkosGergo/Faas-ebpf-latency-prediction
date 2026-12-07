@@ -39,8 +39,20 @@ This repository contains the complete experimental pipeline that compares a **Fi
 ## Repository Structure
 
 ```text
-├── manifests/          # Kind, Cilium, Fission, native-fib, and Chaos Mesh YAML configs
-├── orchestrator/       # State-machine runner (run_experiment.py, chaos_ctl.py, mac_monitor.sh)
-├── pipeline/           # Telemetry fusion & feature engineering (build_dataset.py)
-├── ml/                 # Model training, GroupKFold validation, and ablation notebooks/scripts
-└── figures/            # Generated architecture diagrams and evaluation plots
+----
+```
+
+## Quick Start
+
+1. **Provision the cluster:**
+   Create the Kind cluster with default CNI disabled, then install Cilium (with Hubble enabled), `metrics-server`, Fission, and Chaos Mesh using the manifests in `manifests/`.
+2. **Run experiments:**
+   ```bash
+   python3 orchestrator/run_experiment.py
+   ```
+3. **Build the ML dataset:**
+   ```bash
+   python3 pipeline/build_dataset.py
+   ```
+4. **Train & evaluate models:**
+   Run the scripts/notebooks in `ml/` to reproduce the `GroupKFold` results and ablation study.

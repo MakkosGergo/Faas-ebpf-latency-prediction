@@ -31,7 +31,7 @@ This repository contains the complete experimental pipeline that compares a **Fi
 ## Data Fusion & Modeling
 
 1. **Windowing:** Asynchronous Hubble L7 events and discrete pod/host metrics are fused into **5-second non-overlapping time windows** (`build_dataset.py`).
-2. **Target Variable:** Natural log of the 95th percentile HTTP response latency, $\ln(\texttt{lat\_p95})$.
+2. **Target Variable:** Natural log of the 95th percentile HTTP response latency, `ln(lat_p95)`.
 3. **Feature Engineering:** Causal, within-run lagged (`lag1`, `lag2`) and 3-window rolling average (`roll3`) features. Closed-loop throughput metrics (`rps_obs`, `n_resp`) and chaos labels are strictly excluded to prevent target leakage.
 4. **Validation:** Grouped cross-validation (`GroupKFold` by `run_id`) to ensure zero temporal leakage between train and test splits.
 5. **Models Evaluated:** Naive Baseline, Ridge Regression, Random Forest, and XGBoost.
